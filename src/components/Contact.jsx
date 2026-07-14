@@ -2,17 +2,62 @@ import { motion } from "framer-motion";
 import {
   MapPin,
   Phone,
-  MessageCircle,
   Clock3,
-  Sparkles,
-  Building2,
 } from "lucide-react";
 
 const Contact = () => {
+  const branches = [
+    {
+      title: "Sonarpur Branch",
+      subtitle: "Main Service Centre",
+      phone: "+91 9038595902",
+      phoneLink: "tel:+919038595902",
+      color: "from-indigo-500 to-violet-600",
+      text: "text-indigo-600",
+      address: [
+        "Sonarpur Station Road",
+        "Kamrabad",
+        "Narendrapur",
+        "Rajpur Sonarpur",
+        "West Bengal - 700150",
+      ],
+    },
+    {
+      title: "Sonarpur Branch",
+      subtitle: "City Service Centre",
+      phone: "+91 9123008337",
+      phoneLink: "tel:+919123008337",
+      color: "from-cyan-500 to-blue-600",
+      text: "text-cyan-600",
+      address: [
+        "Ward No - 31",
+        "Village - Peyarabagan",
+        "Plot No - 434",
+        "Opposite Joy Dev Sen Smiriti Pathagar",
+        "Rajpur Sonarpur",
+        "West Bengal - 700153",
+      ],
+    },
+    {
+      title: "Kalighat Branch",
+      subtitle: "City Service Centre",
+      phone: "+91 8272982220",
+      phoneLink: "tel:+918272982220",
+      color: "from-emerald-500 to-green-600",
+      text: "text-green-600",
+      address: [
+        "25L, 1C, Selimpur Road",
+        "Dhakuria, Garfa",
+        "Kolkata",
+        "West Bengal - 700031",
+      ],
+    },
+  ];
+
   return (
     <section
       id="contact"
-      className="py-28 bg-gradient-to-b from-cyan-50 to-white"
+      className="py-24 bg-gradient-to-b from-cyan-50 via-white to-slate-50"
     >
       <div className="max-w-7xl mx-auto px-6">
 
@@ -21,273 +66,348 @@ const Contact = () => {
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
         >
-          <span className="px-5 py-2 rounded-full bg-cyan-100 text-cyan-700 font-semibold">
+          <span className="inline-flex px-5 py-2 rounded-full bg-cyan-100 text-cyan-700 font-semibold">
             Contact Us
           </span>
 
-          <h2 className="mt-6 text-5xl lg:text-6xl font-bold text-slate-900">
+          <h2 className="mt-5 text-4xl lg:text-5xl font-bold text-slate-900">
             Get In Touch
             <span className="block text-cyan-600">
-              Today
+              We're Here To Help
             </span>
           </h2>
 
-          <p className="mt-5 text-lg text-slate-600 max-w-2xl mx-auto">
-            Need a nurse, Aya, or patient caregiver? Contact us
-            anytime and we'll arrange professional care at your doorstep.
+          <p className="mt-5 text-slate-600 max-w-3xl mx-auto">
+            Need professional Aya, Nursing or Patient Care services?
+            Contact any of our branches for quick assistance.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-
-          {/* LEFT SIDE */}
-          <motion.div
-            initial={{ opacity: 0, x: -80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="bg-white p-8 rounded-[30px] shadow-xl border border-cyan-100">
-
-              {/* Address */}
-              <div className="flex items-start gap-4 mb-8 group">
-                
-
-               <motion.div
-  initial={{ opacity: 0, y: 30 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6 }}
-  viewport={{ once: true }}
->
-
-  <div className="flex items-center gap-3 mb-4">
-
-    <motion.div
-      whileHover={{
-        rotate: 10,
-        scale: 1.1,
-      }}
-      className="w-14 h-14 rounded-2xl bg-cyan-100 flex items-center justify-center"
-    >
-      <MapPin
-        className="text-cyan-600"
-        size={24}
-      />
-    </motion.div>
-
-    <div>
-      <h3 className="font-bold text-2xl text-slate-900">
-        Our Locations
-      </h3>
-
-      <p className="text-cyan-600 font-medium">
-        Visit Our Service Centres
-      </p>
+       {/* Contact Info */}
+<div className="grid md:grid-cols-2 gap-5 mb-10">
+  <div className="bg-white rounded-3xl shadow-lg border border-cyan-100 p-6">
+    <div className="w-14 h-14 rounded-2xl bg-cyan-100 flex items-center justify-center mb-4">
+      <Phone className="text-cyan-600" />
     </div>
 
+    <h3 className="font-bold text-xl mb-3">
+      Call Us
+    </h3>
+
+    <a
+      href="tel:+919038595902"
+      className="block hover:text-cyan-600"
+    >
+      +91 9038595902
+    </a>
+
+    <a
+      href="tel:+919123008337"
+      className="block mt-2 hover:text-cyan-600"
+    >
+      +91 9123008337
+    </a>
+
+    <a
+      href="tel:+918272982220"
+      className="block mt-2 hover:text-cyan-600"
+    >
+      +91 8272982220
+    </a>
   </div>
 
+  <div className="bg-white rounded-3xl shadow-lg border border-cyan-100 p-6">
+    <div className="w-14 h-14 rounded-2xl bg-cyan-100 flex items-center justify-center mb-4">
+      <Clock3 className="text-cyan-600" />
+    </div>
 
-  <div className="space-y-5">
+    <h3 className="font-bold text-xl mb-3">
+      Working Hours
+    </h3>
 
-    {/* Address 1 */}
-    <motion.div
-      whileHover={{
-        y: -4,
-        scale: 1.02,
-      }}
-      className="bg-white border border-cyan-100 rounded-2xl p-5 shadow-md"
-    >
+    <p className="text-slate-600">
+      Open 24 Hours
+    </p>
 
-      <div className="flex items-center gap-2 mb-2">
-
-        <Building2
-          size={18}
-          className="text-cyan-600"
-        />
-
-        <h4 className="font-semibold text-slate-900">
-          Sonarpur Branch
-        </h4>
-
-      </div>
-
-      <p className="text-slate-600 leading-7">
-        Dakshin Ghoshpara,<br />
-        Near Sonarpur Station Rd,<br />
-        Rajpur Sonarpur,<br />
-        West Bengal – 700150
-      </p>
-
-    </motion.div>
-
-
-    {/* Address 2 */}
-    <motion.div
-      whileHover={{
-        y: -4,
-        scale: 1.02,
-      }}
-      className="bg-white border border-green-100 rounded-2xl p-5 shadow-md"
-    >
-
-      <div className="flex items-center gap-2 mb-2">
-
-        <Sparkles
-          size={18}
-          className="text-green-600"
-        />
-
-        <h4 className="font-semibold text-slate-900">
-          Kolkata Branch
-        </h4>
-
-      </div>
-
-      <p className="text-slate-600 leading-7">
-        25L, 1C, Selimpur Road,<br />
-        Dhakuria, Garfa,<br />
-        Kolkata,<br />
-        West Bengal – 700031
-      </p>
-
-    </motion.div>
-
+    <p className="text-slate-500 mt-2">
+      7 Days a Week
+    </p>
   </div>
+</div>
 
-</motion.div>
-              </div>
+{/* Branch + Map */}
+<div className="space-y-8">
 
-              {/* Phone */}
-              <div className="flex items-start gap-4 mb-8 group">
-                <div className="w-14 h-14 rounded-2xl bg-cyan-100 flex items-center justify-center transition-all duration-300 group-hover:bg-cyan-600">
-                  <Phone className="text-cyan-600 group-hover:text-white" />
-                </div>
+  {/* Branch 1 */}
+  <motion.div
+    whileHover={{ y: -4 }}
+    className="grid lg:grid-cols-2 gap-6 items-stretch"
+  >
 
-                <div>
-                  <h3 className="font-bold text-xl text-slate-900">
-                    Phone
-                  </h3>
+    <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
 
-                  <a
-                    href="tel:+919144633022"
-                    className="text-slate-600 mt-2 block"
-                  >
-                    +91 91446 33022
-                  </a>
-                   <a
-                    href="tel:+919144633022"
-                    className="text-slate-600 mt-2 block"
-                  >
-                    +91 9123008337
-                  </a>
-                </div>
-              </div>
+      <div className="bg-gradient-to-r from-indigo-500 to-violet-600 p-5 text-white">
+        <div className="flex items-center gap-4">
 
-              {/* WhatsApp */}
-              <div className="flex items-start gap-4 mb-8 group">
-                <div className="w-14 h-14 rounded-2xl bg-cyan-100 flex items-center justify-center transition-all duration-300 group-hover:bg-green-500">
-                  <MessageCircle className="text-cyan-600 group-hover:text-white" />
-                </div>
+          <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+            <MapPin size={24} />
+          </div>
 
-                <div>
-                  <h3 className="font-bold text-xl text-slate-900">
-                    WhatsApp
-                  </h3>
+          <div>
+            <h3 className="font-bold text-xl">
+              Sonarpur Branch
+            </h3>
 
-                  <p className="text-slate-600 mt-2">
-                    Chat with us instantly
-                  </p>
-                </div>
-              </div>
-
-              {/* Hours */}
-              <div className="flex items-start gap-4 group">
-                <div className="w-14 h-14 rounded-2xl bg-cyan-100 flex items-center justify-center transition-all duration-300 group-hover:bg-cyan-600">
-                  <Clock3 className="text-cyan-600 group-hover:text-white" />
-                </div>
-
-                <div>
-                  <h3 className="font-bold text-xl text-slate-900">
-                    Hours
-                  </h3>
-
-                  <p className="text-slate-600 mt-2">
-                    Available 24/7 — Every Day
-                  </p>
-                </div>
-              </div>
-
-              {/* Buttons */}
-              <div className="flex flex-wrap gap-4 mt-10">
-
-                <motion.a
-                  whileHover={{
-                    scale: 1.05,
-                    y: -3,
-                  }}
-                  whileTap={{
-                    scale: 0.95,
-                  }}
-                  href="tel:+919144633022"
-                  className="bg-cyan-600 hover:bg-cyan-700 text-white px-7 py-4 rounded-full font-semibold flex items-center gap-2"
-                >
-                  <Phone size={18} />
-                  Quick Call
-                </motion.a>
-
-                <motion.a
-                  whileHover={{
-                    scale: 1.05,
-                    y: -3,
-                  }}
-                  whileTap={{
-                    scale: 0.95,
-                  }}
-                  href="https://wa.me/919144633022"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="bg-green-500 hover:bg-green-600 text-white px-7 py-4 rounded-full font-semibold flex items-center gap-2"
-                >
-                  <MessageCircle size={18} />
-                  WhatsApp
-                </motion.a>
-
-              </div>
-
-            </div>
-          </motion.div>
-
-          {/* RIGHT SIDE MAP */}
-          <motion.div
-            initial={{ opacity: 0, x: 80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            whileHover={{
-              scale: 1.02,
-            }}
-          >
-            <div className="overflow-hidden rounded-[30px] shadow-2xl border border-cyan-100">
-
-              {/* Replace coordinates below */}
-              <iframe
-                title="Location Map"
-                src="https://www.google.com/maps?q=22.4435,88.3915&z=15&output=embed"
-                width="100%"
-                height="550"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-              ></iframe>
-
-            </div>
-          </motion.div>
+            <p className="text-white/80">
+              Main Service Centre
+            </p>
+          </div>
 
         </div>
       </div>
-    </section>
-  );
-};
 
+      <div className="p-6">
+
+        <div className="space-y-1 text-slate-600 leading-7">
+
+          <p>Sonarpur Station Road</p>
+          <p>Kamrabad</p>
+          <p>Narendrapur</p>
+          <p>Rajpur Sonarpur</p>
+          <p>West Bengal - 700150</p>
+
+        </div>
+
+        <a
+          href="tel:+919038595902"
+          className="inline-flex items-center gap-2 mt-5 font-semibold text-indigo-600"
+        >
+          <Phone size={18} />
+          +91 9038595902
+        </a>
+
+      </div>
+
+    </div>
+
+    <div className="rounded-3xl overflow-hidden shadow-xl border border-indigo-200">
+      <iframe
+        title="Main Branch"
+        src="https://www.google.com/maps?q=Sonarpur+Station+Road+Narendrapur+700150&output=embed"
+        width="100%"
+        height="100%"
+        className="min-h-[320px]"
+        loading="lazy"
+        style={{ border: 0 }}
+      />
+    </div>
+
+  </motion.div>
+
+  {/* Branch 2 */}
+  <motion.div
+    whileHover={{ y: -4 }}
+    className="grid lg:grid-cols-2 gap-6 items-stretch"
+  >
+
+    <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+
+      <div className="bg-gradient-to-r from-cyan-500 to-blue-600 p-5 text-white">
+        <div className="flex items-center gap-4">
+
+          <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+            <MapPin size={24} />
+          </div>
+
+          <div>
+            <h3 className="font-bold text-xl">
+              Sonarpur Branch
+            </h3>
+
+            <p className="text-white/80">
+              City Service Centre
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <div className="p-6">
+
+        <div className="space-y-1 text-slate-600 leading-7">
+
+          <p>Ward No - 31</p>
+          <p>Village - Peyarabagan</p>
+          <p>Plot No - 434</p>
+          <p>Opp. Joy Dev Sen Smiriti Pathagar</p>
+          <p>Rajpur Sonarpur</p>
+          <p>West Bengal - 700153</p>
+
+        </div>
+
+        <a
+          href="tel:+919123008337"
+          className="inline-flex items-center gap-2 mt-5 font-semibold text-cyan-600"
+        >
+          <Phone size={18} />
+          +91 9123008337
+        </a>
+
+      </div>
+
+    </div>
+
+    <div className="rounded-3xl overflow-hidden shadow-xl border border-cyan-200">
+      <iframe
+        title="City Branch"
+        src="https://www.google.com/maps?q=Peyarabagan+Rajpur+Sonarpur+700153&output=embed"
+        width="100%"
+        height="100%"
+        className="min-h-[320px]"
+        loading="lazy"
+        style={{ border: 0 }}
+      />
+    </div>
+
+  </motion.div>
+
+  {/* Branch 3 */}
+  <motion.div
+    whileHover={{ y: -4 }}
+    className="grid lg:grid-cols-2 gap-6 items-stretch"
+  >
+
+    <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+
+      <div className="bg-gradient-to-r from-emerald-500 to-green-600 p-5 text-white">
+        <div className="flex items-center gap-4">
+
+          <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+            <MapPin size={24} />
+          </div>
+
+          <div>
+            <h3 className="font-bold text-xl">
+              Kalighat Branch
+            </h3>
+
+            <p className="text-white/80">
+              City Service Centre
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <div className="p-6">
+
+        <div className="space-y-1 text-slate-600 leading-7">
+
+          <p>25L, 1C, Selimpur Road</p>
+          <p>Dhakuria, Garfa</p>
+          <p>Kolkata</p>
+          <p>West Bengal - 700031</p>
+
+        </div>
+
+        <a
+          href="tel:+918272982220"
+          className="inline-flex items-center gap-2 mt-5 font-semibold text-emerald-600"
+        >
+          <Phone size={18} />
+          +91 8272982220
+        </a>
+
+      </div>
+
+    </div>
+
+    <div className="rounded-3xl overflow-hidden shadow-xl border border-emerald-200">
+      <iframe
+        title="Kalighat"
+        src="https://www.google.com/maps?q=25L+1C+Selimpur+Road+Kolkata+700031&output=embed"
+        width="100%"
+        height="100%"
+        className="min-h-[320px]"
+        loading="lazy"
+        style={{ border: 0 }}
+      />
+    </div>
+
+  </motion.div>
+ {/* Branch 4 */}
+  <motion.div
+    whileHover={{ y: -4 }}
+    className="grid lg:grid-cols-2 gap-6 items-stretch"
+  >
+
+    <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+
+      <div className="bg-gradient-to-r from-cyan-500 to-blue-600 p-5 text-white">
+        <div className="flex items-center gap-4">
+
+          <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+            <MapPin size={24} />
+          </div>
+
+          <div>
+            <h3 className="font-bold text-xl">
+              Mukundapur Branch
+            </h3>
+
+            <p className="text-white/80">
+              City Service Centre
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <div className="p-6">
+
+        <div className="space-y-1 text-slate-600 leading-7">
+
+         address: [
+        4/43, Near Mukunda Bhawan,
+        Chit Kalikapur,
+        Mukundapur,
+        Kolkata,
+        West Bengal - 700099,
+      ],
+
+        </div>
+
+        <a
+          href="tel:+918389998335"
+          className="inline-flex items-center gap-2 mt-5 font-semibold text-cyan-600"
+        >
+          <Phone size={18} />
+          +91 8389998335
+        </a>
+
+      </div>
+
+    </div>
+
+    <div className="rounded-3xl overflow-hidden shadow-xl border border-cyan-200">
+      <iframe
+        title="City Branch"
+        src="https://www.google.com/maps?q=Peyarabagan+Rajpur+Sonarpur+700153&output=embed"
+        width="100%"
+        height="100%"
+        className="min-h-[320px]"
+        loading="lazy"
+        style={{ border: 0 }}
+      />
+    </div>
+
+  </motion.div>
+</div>
+    </div>
+  </section>
+);
+}
 export default Contact;

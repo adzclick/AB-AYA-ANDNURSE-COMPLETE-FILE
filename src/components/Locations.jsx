@@ -1,115 +1,176 @@
-import { MapPin } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Locations = () => {
-return ( 
-<section id="branches" className="py-24 bg-slate-50"> <div className="max-w-7xl mx-auto px-6">
+  const branches = [
+    {
+      title: "Sonarpur Branch",
+      subtitle: "Main Service Centre",
+      phone: "+91 9038595902",
+      phoneLink: "tel:+919038595902",
+      color: "from-indigo-500 to-violet-600",
+      text: "text-indigo-600",
+      address: [
+        " Sonarpur Station Rd",
+        "Kamrabad",
+        "Narendrapur",
+        " Rajpur Sonarpur",
+        " West Bengal 700150"
+      ],
+    },
+    {
+      title: "Sonarpur Branch",
+      subtitle: "City Service Centre",
+      phone: "+91 9123008337",
+      phoneLink: "tel:+919123008337",
+      color: "from-cyan-500 to-blue-600",
+      text: "text-cyan-600",
+      address: [
+        "Ward No - 31",
+        "Village - Peyarabagan",
+        "Plot No - 434",
+        "Opposite Joy Dev Sen Smiriti Pathagar",
+        "Rajpur Sonarpur",
+        "West Bengal - 700153",
+      ],
+    },
+    {
+      title: "Kalighat Branch",
+      subtitle: "City Service Centre",
+      phone: "+91 8272982220",
+      phoneLink: "tel:+919144633022",
+      color: "from-emerald-500 to-green-600",
+      text: "text-green-600",
+      address: [
+        "25L, 1C, Selimpur Road",
+        "Dhakuria, Garfa",
+        "Kolkata",
+        "West Bengal - 700031",
+      ],
+    },
+    {
+      title: "Mukundapur Branch",
+      subtitle: "City Service Centre",
+      phone: "+91 8389998335",
+      phoneLink: "tel:+919123008337",
+      color: "from-amber-500 to-orange-600",
+      text: "text-amber-600",
+      address: [
+        "4/43, Near Mukunda Bhawan",
+        "Chit Kalikapur",
+        "Mukundapur",
+        "Kolkata",
+        "West Bengal - 700099",
+      ],
+    },
 
+  ];
 
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="text-center mb-16"
+  return (
+    <section
+      id="branches"
+      className="py-24 bg-gradient-to-b from-slate-50 via-white to-slate-100"
     >
-      <span className="inline-block px-4 py-2 rounded-full bg-cyan-100 text-cyan-700 font-medium mb-4">
-        Our Branches
-      </span>
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <span className="inline-flex items-center px-5 py-2 rounded-full bg-cyan-100 text-cyan-700 font-semibold">
+            📍 Our Branches
+          </span>
 
-      <h2 className="text-4xl lg:text-5xl font-bold text-slate-900">
-        Serving Families Across
-        <span className="block text-cyan-600">
-          South Kolkata & Sonarpur
-        </span>
-      </h2>
+          <h2 className="mt-5 text-4xl lg:text-5xl font-bold text-slate-900">
+            Serving Families Across
+            <span className="block text-cyan-600">
+              South Kolkata & Sonarpur
+            </span>
+          </h2>
 
-      <p className="mt-5 text-slate-600 max-w-3xl mx-auto">
-        We proudly provide professional Aya, Nursing and Patient Care
-        services from our two service locations.
-      </p>
-    </motion.div>
+          <p className="mt-5 text-slate-600 max-w-3xl mx-auto text-lg leading-8">
+            We proudly provide trusted Aya, Nursing and Patient Care
+            services from our dedicated service centres.
+          </p>
+        </motion.div>
 
-    <div className="grid md:grid-cols-2 gap-8">
+        {/* Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          {branches.map((branch, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{
+                y: -8,
+                scale: 1.02,
+              }}
+              transition={{ duration: 0.35 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200 flex flex-col h-full"
+            >
+              {/* Header */}
+              <div
+                className={`bg-gradient-to-r ${branch.color} p-6 text-white`}
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                    <MapPin size={28} />
+                  </div>
 
-      {/* Sonarpur */}
-      <motion.div
-        whileHover={{ y: -5 }}
-        className="bg-white rounded-3xl shadow-xl p-8 border border-cyan-100"
-      >
-        <div className="flex items-center gap-3 mb-5">
-          <div className="w-14 h-14 rounded-full bg-cyan-100 flex items-center justify-center">
-            <MapPin className="text-cyan-600" />
-          </div>
+                  <div>
+                    <h3 className="text-2xl font-bold">
+                      {branch.title}
+                    </h3>
 
-          <div>
-            <h3 className="text-2xl font-bold">
-              Sonarpur Branch
-            </h3>
+                    <p className="text-white/90">
+                      {branch.subtitle}
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-            <p className="text-cyan-600">
-              Main Service Centre
-            </p>
-          </div>
+              {/* Address */}
+              <div className="p-6 flex-1">
+                <div className="space-y-2 text-slate-600 leading-7">
+                  {branch.address.map((line, i) => (
+                    <p key={i}>{line}</p>
+                  ))}
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="border-t bg-slate-50 px-6 py-5">
+                <a
+                  href={branch.phoneLink}
+                  className={`flex items-center gap-2 font-semibold ${branch.text} hover:opacity-80 transition`}
+                >
+                  <Phone size={18} />
+                  {branch.phone}
+                </a>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        <p className="text-slate-600 leading-8">
-          Ward No -31,<br />
-          Village -Peyarabagan,<br />
-          Plot No-434,opossite joy Dev Sen Smiriti Pathagar,<br />
-          Rajpur Sonarpur,<br />
-          West Bengal – 700153 <br />
-          Mob- 9123008337
-        </p>
-      </motion.div>
+        {/* Coverage */}
+        <div className="mt-16 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-3xl text-white p-10 text-center shadow-xl">
+          <h3 className="text-3xl font-bold mb-4">
+            Service Coverage Area
+          </h3>
 
-      {/* Kalighat */}
-      <motion.div
-        whileHover={{ y: -5 }}
-        className="bg-white rounded-3xl shadow-xl p-8 border border-green-100"
-      >
-        <div className="flex items-center gap-3 mb-5">
-          <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">
-            <MapPin className="text-green-600" />
-          </div>
-
-          <div>
-            <h3 className="text-2xl font-bold">
-              Kalighat Branch
-            </h3>
-
-            <p className="text-green-600">
-              City Service Centre
-            </p>
-          </div>
+          <p className="text-lg leading-8 opacity-95">
+            Sonarpur • Rajpur • Garia • Narendrapur • Jadavpur •
+            Kalighat • Tollygunge • Kasba • Mukundapur • Ballygunge •
+            South Kolkata
+          </p>
         </div>
-
-        <p className="text-slate-600 leading-8">
-          25L, 1C, Selimpur Road,<br />
-         Dhakuria,Garfa,<br />
-         Kolkata,<br />
-          West Bengal – 700031 <br />
-         Mob- 9144633022
-        </p>
-      </motion.div>
-
-    </div>
-
-    <div className="mt-12 bg-cyan-600 rounded-3xl text-white p-8 text-center">
-      <h3 className="text-2xl font-bold mb-3">
-        Service Coverage Area
-      </h3>
-
-      <p className="text-lg">
-        Sonarpur • Rajpur • Garia • Narendrapur • Jadavpur • Kalighat •
-        Tollygunge • Kasba • Mukundapur • Ballygunge • South Kolkata
-      </p>
-    </div>
-
-  </div>
-</section>
-
-);
+      </div>
+    </section>
+  );
 };
 
 export default Locations;
